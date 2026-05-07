@@ -1,0 +1,131 @@
+/* pages/admin/role-switch/index.wxss */
+
+/* 说明区 */
+.import-tip {
+  background: linear-gradient(135deg, #e6f7ff, #f6ffed);
+  border: 1rpx solid #91d5ff;
+}
+
+.tip-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 12rpx;
+}
+
+.tip-desc {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* 当前身份卡片 */
+.current-role-card {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  background: linear-gradient(135deg, #1890ff, #722ed1);
+  color: #ffffff;
+}
+
+.current-role-icon {
+  font-size: 56rpx;
+}
+
+.current-role-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.current-role-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.current-role-desc {
+  font-size: 24rpx;
+  opacity: 0.85;
+}
+
+.current-role-badge {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  color: #ffffff;
+}
+
+/* 身份选择卡片 */
+.role-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.role-card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+  position: relative;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.role-card-active {
+  border-color: var(--color-primary);
+  background: #e6f7ff;
+}
+
+.role-card-icon {
+  font-size: 56rpx;
+  flex-shrink: 0;
+}
+
+.role-card-name {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  flex: 1;
+}
+
+.role-card-desc {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+  position: absolute;
+  bottom: 20rpx;
+  left: 112rpx;
+}
+
+.role-card-active-tag {
+  background: var(--color-primary);
+  color: #ffffff;
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  flex-shrink: 0;
+}
+
+.role-card-select-btn {
+  background: var(--color-primary);
+  color: #ffffff;
+  padding: 12rpx 32rpx;
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  flex-shrink: 0;
+}
+
+/* 弹窗内容 */
+.modal-content {
+  text-align: center;
+  font-size: 28rpx;
+  line-height: 1.8;
+  padding: 16rpx 0;
+}

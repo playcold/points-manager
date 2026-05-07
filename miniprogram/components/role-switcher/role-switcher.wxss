@@ -1,0 +1,86 @@
+/* components/role-switcher/role-switcher.wxss */
+.switcher-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+.switcher-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 40rpx 32rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  z-index: 1000;
+}
+
+.panel-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.panel-hint {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  margin-bottom: 32rpx;
+}
+
+.role-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.role-option {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  border: 2rpx solid #f0f0f0;
+  transition: all 0.2s;
+}
+
+.role-option.active {
+  border-color: #1890ff;
+  background: #e6f7ff;
+}
+
+.role-emoji {
+  font-size: 48rpx;
+}
+
+.role-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.role-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333333;
+}
+
+.role-desc {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.check-icon {
+  font-size: 36rpx;
+  color: #1890ff;
+  font-weight: 700;
+}

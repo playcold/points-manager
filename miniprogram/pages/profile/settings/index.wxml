@@ -1,0 +1,57 @@
+<view class="container">
+  <!-- 修改姓名 -->
+  <view class="section card" bindtap="onEditName">
+    <view class="section-left">
+      <text class="section-icon">👤</text>
+      <text class="section-title">修改姓名</text>
+    </view>
+    <view class="section-right">
+      <text class="section-value">{{userInfo.nickname || '未设置'}}</text>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 修改头像 -->
+  <view class="section card" bindtap="onChooseAvatar">
+    <view class="section-left">
+      <text class="section-icon">📷</text>
+      <text class="section-title">修改头像</text>
+    </view>
+    <view class="section-right">
+      <image class="avatar-preview" src="{{userInfo.avatar || '/assets/icons/avatar-default.png'}}" mode="aspectFill"></image>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 关于系统 -->
+  <view class="section card" bindtap="onAbout">
+    <view class="section-left">
+      <text class="section-icon">ℹ️</text>
+      <text class="section-title">关于系统</text>
+    </view>
+    <view class="section-right">
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="onLogout">退出登录</button>
+  </view>
+</view>
+
+<!-- 修改姓名弹窗 -->
+<view class="modal-mask {{showNameModal ? 'show' : ''}}" bindtap="closeNameModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">修改姓名</text>
+    </view>
+    <view class="modal-body">
+      <input class="name-input" placeholder="请输入姓名" value="{{editName}}" bindinput="onNameInput" />
+    </view>
+    <view class="modal-footer">
+      <button class="modal-btn cancel" bindtap="closeNameModal">取消</button>
+      <button class="modal-btn confirm" bindtap="saveName">保存</button>
+    </view>
+  </view>
+</view>

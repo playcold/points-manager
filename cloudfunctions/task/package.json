@@ -1,0 +1,9 @@
+{
+  "name": "task",
+  "version": "1.0.0",
+  "description": "积分任务模块云函数 - 任务发布、领取、提交全生命周期管理",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

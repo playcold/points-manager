@@ -1,0 +1,51 @@
+<view class="container">
+  <!-- 任务信息 -->
+  <view class="info-card">
+    <text class="task-title">{{task.title || '加载中...'}}</text>
+    <text class="deadline" wx:if="{{task.deadline}}">截止时间：{{task.deadlineText}}</text>
+  </view>
+
+  <!-- 提交内容 -->
+  <view class="form-card">
+    <view class="form-item">
+      <text class="form-label">提交内容 <text class="required">*</text></text>
+      <textarea class="form-textarea" placeholder="请输入任务完成说明或备注" value="{{content}}" bindinput="onContentInput" maxlength="2000" auto-height />
+    </view>
+  </view>
+
+  <!-- 附件上传 -->
+  <view class="upload-card">
+    <text class="section-title">附件上传</text>
+    <view class="upload-area" bindtap="chooseImage">
+      <text class="upload-icon">+</text>
+      <text class="upload-text">选择图片</text>
+    </view>
+    <view class="upload-area" bindtap="chooseFile" style="margin-top: 16rpx;">
+      <text class="upload-icon">+</text>
+      <text class="upload-text">选择文件</text>
+    </view>
+
+    <!-- 已上传附件预览 -->
+    <view class="file-list" wx:if="{{files.length > 0}}">
+      <view class="file-item" wx:for="{{files}}" wx:key="index">
+        <view class="file-preview" wx:if="{{item.type === 'image'}}">
+          <image src="{{item.tempFilePath}}" mode="aspectFill" class="preview-img" />
+        </view>
+        <view class="file-info" wx:else>
+          <text class="file-name">{{item.name}}</text>
+        </view>
+        <view class="file-delete" catchtap="removeFile" data-index="{{index}}">
+          <text>x</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 上传进度 -->
+  <view class="upload-progress" wx:if="{{uploading}}">
+    <text>上传中 {{uploadProgress}}%...</text>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-btn" bindtap="onSubmit">提交</view>
+</view>

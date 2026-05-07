@@ -1,0 +1,70 @@
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card card">
+    <view class="user-info">
+      <image class="avatar" src="{{userInfo.avatar || '/assets/icons/avatar-default.png'}}" mode="aspectFill"></image>
+      <view class="info-text">
+        <text class="nickname">{{userInfo.nickname || '未设置昵称'}}</text>
+        <text class="role-tag {{userInfo.role}}">{{roleText}}</text>
+      </view>
+    </view>
+    <view class="user-meta">
+      <view class="meta-item">
+        <text class="meta-label">学号/工号</text>
+        <text class="meta-value">{{userInfo.studentId || userInfo.teacherId || '-'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 积分余额入口 -->
+  <view class="menu-section">
+    <view class="menu-item card" bindtap="goPoints">
+      <view class="menu-left">
+        <text class="menu-icon">⚡</text>
+        <text class="menu-title">我的积分</text>
+      </view>
+      <view class="menu-right">
+        <text class="menu-value points">{{pointsBalance}} 积分</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item card" bindtap="goOrders">
+      <view class="menu-left">
+        <text class="menu-icon">📦</text>
+        <text class="menu-title">我的订单</text>
+      </view>
+      <view class="menu-right">
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <view class="menu-item card" bindtap="goMyTasks">
+      <view class="menu-left">
+        <text class="menu-icon">📋</text>
+        <text class="menu-title">我的任务</text>
+      </view>
+      <view class="menu-right">
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <view class="menu-item card" bindtap="goSettings">
+      <view class="menu-left">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-title">设置</text>
+      </view>
+      <view class="menu-right">
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="onLogout">退出登录</button>
+  </view>
+</view>

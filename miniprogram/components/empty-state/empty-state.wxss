@@ -1,0 +1,41 @@
+/* components/empty-state/empty-state.wxss */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 40rpx;
+}
+
+.empty-icon {
+  width: 160rpx;
+  height: 160rpx;
+  margin-bottom: 24rpx;
+  opacity: 0.6;
+}
+
+.empty-emoji {
+  font-size: 100rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: #cccccc;
+  margin-bottom: 32rpx;
+}
+
+.empty-action {
+  background-color: #1890ff !important;
+  color: #ffffff !important;
+  font-size: 28rpx;
+  border-radius: 36rpx !important;
+  padding: 16rpx 48rpx !important;
+}
+.empty-action::after { border: none; }

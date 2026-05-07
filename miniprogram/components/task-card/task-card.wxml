@@ -1,0 +1,24 @@
+<!--components/task-card/task-card.wxml-->
+<view class="task-card" bindtap="onTap">
+  <view class="task-card-header">
+    <text class="task-card-title text-ellipsis">{{title}}</text>
+    <text class="tag tag-{{typeClass}}">{{typeName}}</text>
+  </view>
+  <view class="task-card-body" wx:if="{{description}}">
+    <text class="task-card-desc text-ellipsis">{{description}}</text>
+  </view>
+  <view class="task-card-footer">
+    <view class="task-card-meta">
+      <text class="meta-item" wx:if="{{courseName}}">📚 {{courseName}}</text>
+      <text class="meta-item" wx:if="{{deadline}}">⏰ {{deadlineText}}</text>
+      <text class="meta-item" wx:if="{{claimInfo}}">👤 {{claimInfo}}</text>
+    </view>
+    <view class="task-card-points">
+      <text class="points-value">+{{points}}</text>
+      <text class="points-unit">积分</text>
+    </view>
+  </view>
+  <view class="task-card-status" wx:if="{{statusName}}">
+    <text class="status-tag status-{{status}}">{{statusName}}</text>
+  </view>
+</view>

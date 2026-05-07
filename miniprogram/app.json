@@ -1,0 +1,82 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/index",
+    "pages/admin/dashboard/index",
+    "pages/admin/user-manage/index",
+    "pages/admin/user-import/index",
+    "pages/admin/role-switch/index",
+    "pages/course/list/index",
+    "pages/course/detail/index",
+    "pages/course/edit/index",
+    "pages/course/template-import/index",
+    "pages/task/list/index",
+    "pages/task/detail/index",
+    "pages/task/create/index",
+    "pages/task/submit/index",
+    "pages/review/list/index",
+    "pages/review/detail/index",
+    "pages/points/balance/index",
+    "pages/points/leaderboard/index",
+    "pages/shop/list/index",
+    "pages/shop/detail/index",
+    "pages/shop/manage/index",
+    "pages/shop/orders/index",
+    "pages/profile/index/index",
+    "pages/profile/settings/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1890ff",
+    "navigationBarTitleText": "积分管理系统",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1890ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/course/list/index",
+        "text": "课程",
+        "iconPath": "assets/icons/book.png",
+        "selectedIconPath": "assets/icons/book-active.png"
+      },
+      {
+        "pagePath": "pages/points/balance/index",
+        "text": "积分",
+        "iconPath": "assets/icons/star.png",
+        "selectedIconPath": "assets/icons/star-active.png"
+      },
+      {
+        "pagePath": "pages/shop/list/index",
+        "text": "商城",
+        "iconPath": "assets/icons/shop.png",
+        "selectedIconPath": "assets/icons/shop-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index/index",
+        "text": "我的",
+        "iconPath": "assets/icons/user.png",
+        "selectedIconPath": "assets/icons/user-active.png"
+      }
+    ]
+  },
+  "usingComponents": {},
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于小程序位置接口的效果展示"
+    }
+  },
+  "requiredPrivateInfos": [],
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

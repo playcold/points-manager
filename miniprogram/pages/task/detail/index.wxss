@@ -1,0 +1,251 @@
+.container {
+  padding: 24rpx;
+  padding-bottom: 120rpx;
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+/* 任务信息卡片 */
+.info-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.info-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.task-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.status-tag {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.status-published {
+  color: #52c41a;
+  background: #f6ffed;
+}
+
+.status-draft {
+  color: #999;
+  background: #f5f5f5;
+}
+
+.status-closed {
+  color: #ff4d4f;
+  background: #fff2f0;
+}
+
+.info-tags {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+  flex-wrap: wrap;
+}
+
+.type-tag {
+  font-size: 24rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+}
+
+.type-normal {
+  color: #1890ff;
+  background: #e6f7ff;
+}
+
+.type-timed {
+  color: #fa8c16;
+  background: #fff7e6;
+}
+
+.type-challenge {
+  color: #722ed1;
+  background: #f9f0ff;
+}
+
+.points {
+  font-size: 26rpx;
+  color: #1890ff;
+  font-weight: 500;
+}
+
+.review-mode {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #999;
+  width: 160rpx;
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #333;
+}
+
+/* 任务描述 */
+.desc-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.desc-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.desc-content {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.8;
+}
+
+/* 提交列表 */
+.submission-section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.submission-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.submission-item:last-child {
+  border-bottom: none;
+}
+
+.submission-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.student-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.submission-status {
+  font-size: 24rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.status-claimed {
+  color: #1890ff;
+  background: #e6f7ff;
+}
+
+.status-submitted {
+  color: #fa8c16;
+  background: #fff7e6;
+}
+
+.status-reviewing {
+  color: #722ed1;
+  background: #f9f0ff;
+}
+
+.status-passed {
+  color: #52c41a;
+  background: #f6ffed;
+}
+
+.status-rejected {
+  color: #ff4d4f;
+  background: #fff2f0;
+}
+
+.submission-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 操作区域 */
+.action-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.action-btn {
+  text-align: center;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+.action-btn.primary {
+  background: #1890ff;
+  color: #fff;
+  box-shadow: 0 4rpx 16rpx rgba(24, 144, 255, 0.3);
+}
+
+.submitted-info {
+  text-align: center;
+  padding: 24rpx;
+}
+
+.submitted-text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.submitted-info.passed .submitted-text {
+  color: #52c41a;
+  font-weight: 500;
+}
+
+.submitted-info.rejected .submitted-text {
+  color: #ff4d4f;
+}

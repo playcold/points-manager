@@ -1,0 +1,83 @@
+<view class="container">
+  <!-- 课程信息区 -->
+  <view class="course-info">
+    <view class="info-header">
+      <text class="course-name">{{course.name}}</text>
+      <text class="course-code">{{course.code}}</text>
+    </view>
+    <text class="course-desc">{{course.description || '暂无描述'}}</text>
+  </view>
+
+  <!-- 章节树 -->
+  <view class="chapter-section">
+    <view class="section-header">
+      <text class="section-title">章节目录</text>
+      <view class="add-btn" wx:if="{{isTeacher}}" bindtap="showAddChapter" data-level="chapter">
+        <text>+ 添加章</text>
+      </view>
+    </view>
+
+    <view class="chapter-tree" wx:if="{{chapters.length > 0}}">
+      <view class="chapter-item" wx:for="{{chapters}}" wx:key="_id">
+        <!-- 一级章节 -->
+        <view class="chapter-row" bindtap="toggleExpand" data-index="{{index}}">
+          <view class="expand-icon">
+            <text wx:if="{{item.children && item.children.length > 0}}">{{item.expanded ? '▾' : '▸'}}</text>
+            <text wx:else style="opacity:0">▸</text>
+          </view>
+          <text class="chapter-title">{{item.title}}</text>
+          <view class="chapter-actions" wx:if="{{isTeacher}}">
+            <text class="action-btn" catchtap="showAddChapter" data-level="section" data-parentId="{{item._id}}">+节</text>
+            <text class="action-btn delete" catchtap="deleteChapter" data-id="{{item._id}}" data-type="chapter">删除</text>
+          </view>
+        </view>
+
+        <!-- 二级节 -->
+        <view class="section-list" wx:if="{{item.expanded && item.children && item.children.length > 0}}">
+          <view class="section-item" wx:for="{{item.children}}" wx:for-item="section" wx:key="_id">
+            <view class="section-row">
+              <text class="section-title">{{section.title}}</text>
+              <view class="chapter-actions" wx:if="{{isTeacher}}">
+                <text class="action-btn delete" catchtap="deleteChapter" data-id="{{section._id}}" data-type="section">删除</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-chapter" wx:if="{{!loading && chapters.length === 0}}">
+      <text>暂无章节，点击右上角添加</text>
+    </view>
+  </view>
+
+  <!-- 教师操作栏 -->
+  <view class="bottom-bar" wx:if="{{isTeacher}}">
+    <view class="bar-btn" bindtap="saveAsTemplate">
+      <text>保存为模板</text>
+    </view>
+    <view class="bar-btn primary" bindtap="goTemplateImport">
+      <text>导入模板</text>
+    </view>
+  </view>
+
+  <!-- 添加章节弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="hideModal">
+    <view class="modal-content" catchtap>
+      <view class="modal-header">
+        <text class="modal-title">{{modalLevel === 'chapter' ? '添加章' : '添加节'}}</text>
+        <text class="modal-close" bindtap="hideModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label">标题</text>
+          <input class="form-input" placeholder="请输入标题" value="{{chapterTitle}}" bindinput="onTitleInput" />
+        </view>
+      </view>
+      <view class="modal-footer">
+        <view class="modal-btn cancel" bindtap="hideModal">取消</view>
+        <view class="modal-btn confirm" bindtap="confirmAddChapter">确定</view>
+      </view>
+    </view>
+  </view>
+</view>

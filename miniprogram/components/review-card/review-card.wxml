@@ -1,0 +1,18 @@
+<!--components/review-card/review-card.wxml-->
+<view class="review-card">
+  <view class="review-header">
+    <text class="reviewer-name">{{reviewerName}}</text>
+    <text class="review-result result-{{result}}">{{resultText}}</text>
+  </view>
+  <view class="review-score" wx:if="{{score !== undefined}}">
+    <text class="score-label">评分：</text>
+    <text class="score-value">{{score}}</text>
+    <text class="score-max">/100</text>
+  </view>
+  <view class="review-comment" wx:if="{{comment}}">
+    <text class="comment-text">{{comment}}</text>
+  </view>
+  <view class="review-time" wx:if="{{time}}">
+    <text class="time-text">{{timeText}}</text>
+  </view>
+</view>

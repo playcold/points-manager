@@ -1,0 +1,49 @@
+<!--components/role-switcher/role-switcher.wxml-->
+<view class="role-switcher" wx:if="{{visible}}">
+  <view class="switcher-mask" bindtap="onClose"></view>
+  <view class="switcher-panel">
+    <text class="panel-title">选择身份</text>
+    <text class="panel-hint">管理员可自由切换身份进行功能测试</text>
+
+    <view class="role-options">
+      <view
+        class="role-option {{currentRole === 'admin' ? 'active' : ''}}"
+        bindtap="onSelect"
+        data-role="admin"
+      >
+        <text class="role-emoji">🛡️</text>
+        <view class="role-info">
+          <text class="role-name">管理员</text>
+          <text class="role-desc">系统管理、用户管理、数据统计</text>
+        </view>
+        <text class="check-icon" wx:if="{{currentRole === 'admin'}}">✓</text>
+      </view>
+
+      <view
+        class="role-option {{currentRole === 'teacher' ? 'active' : ''}}"
+        bindtap="onSelect"
+        data-role="teacher"
+      >
+        <text class="role-emoji">👨‍🏫</text>
+        <view class="role-info">
+          <text class="role-name">教师</text>
+          <text class="role-desc">发布任务、管理课程章节、评审</text>
+        </view>
+        <text class="check-icon" wx:if="{{currentRole === 'teacher'}}">✓</text>
+      </view>
+
+      <view
+        class="role-option {{currentRole === 'student' ? 'active' : ''}}"
+        bindtap="onSelect"
+        data-role="student"
+      >
+        <text class="role-emoji">🎓</text>
+        <view class="role-info">
+          <text class="role-name">学生</text>
+          <text class="role-desc">领取任务、提交材料、兑换商品</text>
+        </view>
+        <text class="check-icon" wx:if="{{currentRole === 'student'}}">✓</text>
+      </view>
+    </view>
+  </view>
+</view>

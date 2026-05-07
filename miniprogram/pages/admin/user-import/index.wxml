@@ -1,0 +1,108 @@
+<!-- pages/admin/user-import/index.wxml -->
+<view class="container">
+  <!-- 说明区 -->
+  <view class="card import-tip">
+    <text class="tip-title">💡 导入说明</text>
+    <text class="tip-desc">支持通过手动添加或粘贴批量数据的方式导入用户。请确保数据格式正确。</text>
+  </view>
+
+  <!-- 手动添加表单 -->
+  <view class="section-title">手动添加</view>
+  <view class="card form-card">
+    <view class="form-item">
+      <text class="form-label">姓名</text>
+      <input
+        class="form-input"
+        placeholder="请输入姓名"
+        value="{{form.name}}"
+        bindinput="onFormInput"
+        data-field="name"
+      />
+    </view>
+    <view class="form-item">
+      <text class="form-label">学号</text>
+      <input
+        class="form-input"
+        placeholder="请输入学号"
+        value="{{form.studentId}}"
+        bindinput="onFormInput"
+        data-field="studentId"
+      />
+    </view>
+    <view class="form-item">
+      <text class="form-label">角色</text>
+      <picker
+        mode="selector"
+        range="{{roleOptions}}"
+        range-key="label"
+        value="{{form.roleIndex}}"
+        bindchange="onRolePickerChange"
+      >
+        <view class="form-picker">
+          <text>{{form.roleIndex >= 0 ? roleOptions[form.roleIndex].label : '请选择角色'}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="form-label">班级ID</text>
+      <input
+        class="form-input"
+        placeholder="请输入班级ID（可选）"
+        value="{{form.classId}}"
+        bindinput="onFormInput"
+        data-field="classId"
+      />
+    </view>
+    <view class="form-actions">
+      <button class="btn-secondary btn-sm" bindtap="onAddToPreview">加入预览</button>
+    </view>
+  </view>
+
+  <!-- 批量导入 -->
+  <view class="section-title">批量粘贴导入</view>
+  <view class="card">
+    <text class="batch-tip">每行一个用户，格式：姓名,学号,角色（admin/teacher/student），角色可不填默认为学生</text>
+    <textarea
+      class="batch-textarea"
+      placeholder="例如：
+张三,2023001,student
+李四,2023002,teacher
+王五,2023003,admin"
+      value="{{batchText}}"
+      bindinput="onBatchInput"
+    />
+    <button class="btn-secondary btn-sm" bindtap="onParseBatch">解析数据</button>
+  </view>
+
+  <!-- 预览列表 -->
+  <view wx:if="{{previewList.length > 0}}">
+    <view class="section-title flex-between">
+      <text>待导入用户 ({{previewList.length}})</text>
+      <text class="text-primary" bindtap="onClearPreview">清空</text>
+    </view>
+    <view class="card preview-list">
+      <view
+        wx:for="{{previewList}}"
+        wx:key="index"
+        class="preview-item"
+      >
+        <view class="preview-info">
+          <text class="preview-name">{{item.name}}</text>
+          <text class="preview-meta">{{item.studentId}}</text>
+        </view>
+        <view class="preview-right">
+          <text class="tag tag-{{item.role || 'student'}}">{{item.roleName || '学生'}}</text>
+          <text class="preview-remove" bindtap="onRemovePreview" data-index="{{index}}">×</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 确认导入按钮 -->
+    <view class="import-footer safe-area-bottom">
+      <button class="btn-primary import-btn" bindtap="onConfirmImport" loading="{{importing}}">
+        确认导入 {{previewList.length}} 位用户
+      </button>
+    </view>
+  </view>
+</view>

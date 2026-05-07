@@ -1,0 +1,9 @@
+{
+  "name": "course",
+  "version": "1.0.0",
+  "description": "课程章节模块云函数 - 课程与章节CRUD、模板导入导出",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

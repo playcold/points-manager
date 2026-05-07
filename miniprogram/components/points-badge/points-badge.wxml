@@ -1,0 +1,5 @@
+<!--components/points-badge/points-badge.wxml-->
+<view class="points-badge" bindtap="onTap">
+  <text class="points-icon">⭐</text>
+  <text class="points-num">{{value}}</text>
+</view>

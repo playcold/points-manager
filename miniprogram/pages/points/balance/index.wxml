@@ -1,0 +1,55 @@
+<view class="container">
+  <!-- 积分余额卡片 -->
+  <view class="balance-card">
+    <view class="balance-title">当前积分</view>
+    <view class="balance-amount">{{balance}}</view>
+    <view class="balance-tip">积分可用于商城兑换商品</view>
+  </view>
+
+  <!-- 筛选 Tabs -->
+  <view class="tabs-wrap">
+    <view class="tabs">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="key"
+        class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+        bindtap="onTabChange"
+        data-key="{{item.key}}"
+      >
+        {{item.name}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 积分流水列表 -->
+  <view class="list-wrap">
+    <view class="list-empty" wx:if="{{loading === false && list.length === 0}}">
+      <image class="empty-icon" src="/assets/icons/empty.png" mode="aspectFit"></image>
+      <text class="empty-text">暂无积分记录</text>
+    </view>
+
+    <view class="list">
+      <view wx:for="{{list}}" wx:key="_id" class="list-item card">
+        <view class="item-left">
+          <view class="item-icon {{item.type === 'earn' ? 'icon-earn' : 'icon-spend'}}">
+            {{item.type === 'earn' ? '+' : '-'}}
+          </view>
+        </view>
+        <view class="item-center">
+          <text class="item-title">{{item.source}}</text>
+          <text class="item-time">{{item.time}}</text>
+        </view>
+        <view class="item-right {{item.type === 'earn' ? 'earn' : 'spend'}}">
+          {{item.type === 'earn' ? '+' : '-'}}{{item.amount}}
+        </view>
+      </view>
+    </view>
+
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:if="{{!loading && hasMore === false && list.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+</view>

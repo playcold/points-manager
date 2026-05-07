@@ -1,0 +1,55 @@
+<view class="container">
+  <!-- 筛选 Tabs -->
+  <view class="tabs-wrap">
+    <view class="tabs">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="key"
+        class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+        bindtap="onTabChange"
+        data-key="{{item.key}}"
+      >
+        {{item.name}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="list-wrap">
+    <view class="list-empty" wx:if="{{loading === false && list.length === 0}}">
+      <image class="empty-icon" src="/assets/icons/empty.png" mode="aspectFit"></image>
+      <text class="empty-text">暂无订单</text>
+    </view>
+
+    <view class="list">
+      <view wx:for="{{list}}" wx:key="_id" class="list-item card">
+        <view class="item-icon">
+          <image src="{{item.productIcon || '/assets/icons/product-default.png'}}" mode="aspectFill"></image>
+        </view>
+        <view class="item-center">
+          <text class="item-name">{{item.productName}}</text>
+          <view class="item-meta">
+            <text class="item-price">⚡{{item.price}}</text>
+            <text class="item-status status-{{item.status}}">{{item.statusText}}</text>
+          </view>
+          <text class="item-time">{{item.time}}</text>
+        </view>
+        <view class="item-right">
+          <button
+            wx:if="{{item.status === 'paid'}}"
+            class="use-btn"
+            bindtap="onUse"
+            data-id="{{item._id}}"
+          >使用</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:if="{{!loading && hasMore === false && list.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+</view>

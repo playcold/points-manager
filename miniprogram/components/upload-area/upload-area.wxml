@@ -1,0 +1,21 @@
+<!--components/upload-area/upload-area.wxml-->
+<view class="upload-area">
+  <!-- 已上传文件列表 -->
+  <view class="file-list" wx:if="{{files.length > 0}}">
+    <view class="file-item" wx:for="{{files}}" wx:key="index">
+      <image wx:if="{{isImage(item)}}" src="{{item}}" class="file-thumb" mode="aspectFill" bindtap="previewImage" data-url="{{item}}"/>
+      <view wx:else class="file-icon">
+        <text>📄</text>
+      </view>
+      <text class="file-name">{{getFileName(item)}}</text>
+      <text class="file-remove" catchtap="removeFile" data-index="{{index}}">✕</text>
+    </view>
+  </view>
+
+  <!-- 上传按钮 -->
+  <view class="upload-btn" bindtap="chooseFiles" wx:if="{{files.length < maxCount}}">
+    <text class="upload-icon">+</text>
+    <text class="upload-text">{{placeholder || '点击上传'}}</text>
+    <text class="upload-hint">{{files.length}}/{{maxCount}}</text>
+  </view>
+</view>

@@ -1,0 +1,116 @@
+<view class="container">
+  <view class="form-card">
+    <!-- 任务标题 -->
+    <view class="form-item">
+      <text class="form-label">任务标题 <text class="required">*</text></text>
+      <input class="form-input" placeholder="请输入任务标题" value="{{form.title}}" bindinput="onInput" data-field="title" />
+    </view>
+
+    <!-- 任务类型 -->
+    <view class="form-item">
+      <text class="form-label">任务类型 <text class="required">*</text></text>
+      <picker mode="selector" range="{{typeOptions}}" range-key="name" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="form-picker">
+          <text wx:if="{{typeIndex >= 0}}">{{typeOptions[typeIndex].name}}</text>
+          <text wx:else class="placeholder">请选择任务类型</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 课程选择 -->
+    <view class="form-item">
+      <text class="form-label">所属课程</text>
+      <picker mode="selector" range="{{courseList}}" range-key="name" value="{{courseIndex}}" bindchange="onCourseChange">
+        <view class="form-picker">
+          <text wx:if="{{courseIndex >= 0}}">{{courseList[courseIndex].name}}</text>
+          <text wx:else class="placeholder">请选择课程</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 章节选择 -->
+    <view class="form-item" wx:if="{{chapterList.length > 0}}">
+      <text class="form-label">所属章节</text>
+      <picker mode="selector" range="{{chapterNames}}" value="{{chapterIndex}}" bindchange="onChapterChange">
+        <view class="form-picker">
+          <text wx:if="{{chapterIndex >= 0}}">{{chapterNames[chapterIndex]}}</text>
+          <text wx:else class="placeholder">请选择章节</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 任务积分 -->
+    <view class="form-item">
+      <text class="form-label">任务积分 <text class="required">*</text></text>
+      <input class="form-input" type="number" placeholder="请输入积分" value="{{form.points}}" bindinput="onInput" data-field="points" />
+    </view>
+
+    <!-- 评审模式 -->
+    <view class="form-item">
+      <text class="form-label">评审模式</text>
+      <picker mode="selector" range="{{reviewOptions}}" range-key="name" value="{{reviewIndex}}" bindchange="onReviewChange">
+        <view class="form-picker">
+          <text wx:if="{{reviewIndex >= 0}}">{{reviewOptions[reviewIndex].name}}</text>
+          <text wx:else class="placeholder">请选择评审模式</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 挑战任务：最大领取人数 -->
+    <view class="form-item" wx:if="{{form.type === 'challenge'}}">
+      <text class="form-label">最大领取人数</text>
+      <input class="form-input" type="number" placeholder="不填则不限制" value="{{form.maxClaim}}" bindinput="onInput" data-field="maxClaim" />
+    </view>
+
+    <!-- 限时任务：截止时间 -->
+    <view class="form-item" wx:if="{{form.type === 'timed'}}">
+      <text class="form-label">截止时间</text>
+      <picker mode="date" value="{{form.deadline}}" bindchange="onDeadlineDateChange">
+        <view class="form-picker">
+          <text wx:if="{{form.deadline}}">{{form.deadline}}</text>
+          <text wx:else class="placeholder">请选择截止日期</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+      <picker mode="time" value="{{form.deadlineTime}}" bindchange="onDeadlineTimeChange" wx:if="{{form.deadline}}">
+        <view class="form-picker" style="margin-top: 16rpx;">
+          <text wx:if="{{form.deadlineTime}}">{{form.deadlineTime}}</text>
+          <text wx:else class="placeholder">请选择截止时间</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 定时发布 -->
+    <view class="form-item">
+      <text class="form-label">定时发布（可选）</text>
+      <picker mode="date" value="{{form.publishDate}}" bindchange="onPublishDateChange">
+        <view class="form-picker">
+          <text wx:if="{{form.publishDate}}">{{form.publishDate}}</text>
+          <text wx:else class="placeholder">不填则立即发布</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+      <picker mode="time" value="{{form.publishTime}}" bindchange="onPublishTimeChange" wx:if="{{form.publishDate}}">
+        <view class="form-picker" style="margin-top: 16rpx;">
+          <text wx:if="{{form.publishTime}}">{{form.publishTime}}</text>
+          <text wx:else class="placeholder">请选择发布时间</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 任务描述 -->
+    <view class="form-item">
+      <text class="form-label">任务描述 <text class="required">*</text></text>
+      <textarea class="form-textarea" placeholder="请输入任务描述" value="{{form.description}}" bindinput="onInput" data-field="description" maxlength="2000" auto-height />
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-btn" bindtap="onSubmit">发布任务</view>
+</view>

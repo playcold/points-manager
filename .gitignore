@@ -1,0 +1,17 @@
+# 微信开发者工具
+.DS_Store
+node_modules/
+miniprogram_npm/
+
+# 私有配置（含 appid 等敏感信息）
+project.private.config.json
+
+# 编辑器
+.vscode/
+.idea/
+
+# 日志
+*.log
+
+# 系统文件
+Thumbs.db

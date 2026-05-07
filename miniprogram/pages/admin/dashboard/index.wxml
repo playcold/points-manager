@@ -1,0 +1,106 @@
+<!-- pages/admin/dashboard/index.wxml -->
+<view class="container">
+  <!-- 顶部欢迎栏 -->
+  <view class="admin-header">
+    <view class="admin-header-left">
+      <text class="admin-welcome">管理员面板</text>
+      <text class="admin-subtitle">{{currentDate}} {{weekday}}</text>
+    </view>
+    <view class="admin-header-right">
+      <text class="admin-role-tag">👑 管理员</text>
+    </view>
+  </view>
+
+  <!-- 统计概览 -->
+  <view class="section-title">数据概览</view>
+  <view class="card stats-grid">
+    <view class="stat-item" bindtap="goUserManage">
+      <text class="stat-num">{{stats.totalUsers || 0}}</text>
+      <text class="stat-label">总用户数</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-num">{{stats.totalTasks || 0}}</text>
+      <text class="stat-label">总任务数</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-num">{{stats.totalCourses || 0}}</text>
+      <text class="stat-label">总课程数</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-num">{{stats.totalOrders || 0}}</text>
+      <text class="stat-label">兑换次数</text>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="section-title">快捷入口</view>
+  <view class="card admin-grid">
+    <view class="grid-item" bindtap="goUserManage">
+      <text class="grid-icon">👥</text>
+      <text class="grid-text">用户管理</text>
+    </view>
+    <view class="grid-item" bindtap="goUserImport">
+      <text class="grid-icon">📥</text>
+      <text class="grid-text">批量导入</text>
+    </view>
+    <view class="grid-item" bindtap="goRoleSwitch">
+      <text class="grid-icon">🔄</text>
+      <text class="grid-text">身份切换</text>
+    </view>
+    <view class="grid-item" bindtap="goShopManage">
+      <text class="grid-icon">🏪</text>
+      <text class="grid-text">商城管理</text>
+    </view>
+  </view>
+
+  <!-- 快捷操作列表 -->
+  <view class="section-title">快捷操作</view>
+  <view class="card action-list">
+    <view class="action-item flex-between" bindtap="goUserManage">
+      <view class="flex-row">
+        <text class="action-icon text-primary">👥</text>
+        <text>管理用户</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="action-item flex-between" bindtap="goUserImport">
+      <view class="flex-row">
+        <text class="action-icon text-success">📥</text>
+        <text>批量导入用户</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="action-item flex-between" bindtap="goShopManage">
+      <view class="flex-row">
+        <text class="action-icon text-warning">🏪</text>
+        <text>管理商城商品</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="action-item flex-between" bindtap="goLeaderboard">
+      <view class="flex-row">
+        <text class="action-icon text-danger">🏆</text>
+        <text>积分排行榜</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="action-item flex-between" bindtap="goReviewList">
+      <view class="flex-row">
+        <text class="action-icon" style="color: #722ed1;">✅</text>
+        <text>评审任务提交</text>
+        <text wx:if="{{pendingReviewCount > 0}}" class="badge">{{pendingReviewCount}}</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 待评审提醒 -->
+  <view wx:if="{{pendingReviewCount > 0}}" class="card review-alert" bindtap="goReviewList">
+    <text class="review-alert-icon">🔔</text>
+    <view class="review-alert-text">
+      <text class="review-alert-title">待评审任务</text>
+      <text class="review-alert-desc">您有 {{pendingReviewCount}} 项任务待评审</text>
+    </view>
+    <text class="arrow">›</text>
+  </view>
+</view>

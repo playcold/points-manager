@@ -1,0 +1,45 @@
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <icon type="search" size="14" color="#999" />
+      <input class="search-input" placeholder="搜索课程名称或编码" bindinput="onSearchInput" bindconfirm="onSearch" value="{{keyword}}" />
+      <icon wx:if="{{keyword}}" type="clear" size="14" color="#999" bindtap="clearSearch" />
+    </view>
+  </view>
+
+  <!-- 课程列表 -->
+  <view class="course-list" wx:if="{{list.length > 0}}">
+    <view class="course-card" wx:for="{{list}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+      <view class="card-header">
+        <text class="course-name">{{item.name}}</text>
+        <text class="course-code">{{item.code}}</text>
+      </view>
+      <view class="card-body">
+        <text class="course-desc">{{item.description || '暂无描述'}}</text>
+      </view>
+      <view class="card-footer">
+        <text class="chapter-count">{{item.chapterCount || 0}} 个章节</text>
+        <text class="teacher-name">创建者：{{item.teacherName || '未知'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && list.length === 0}}">
+    <image src="/images/empty.png" mode="aspectFit" class="empty-img" />
+    <text class="empty-text">暂无课程</text>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{list.length > 0}}">
+    <text wx:if="{{loadingMore}}">加载中...</text>
+    <text wx:if="{{!hasMore && !loadingMore}}">没有更多了</text>
+  </view>
+
+  <!-- 创建课程按钮 -->
+  <view class="fab-btn" wx:if="{{isTeacher}}" bindtap="goCreate">
+    <text class="fab-icon">+</text>
+    <text class="fab-text">创建课程</text>
+  </view>
+</view>

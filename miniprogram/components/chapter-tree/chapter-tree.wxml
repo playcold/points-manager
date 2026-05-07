@@ -1,0 +1,36 @@
+<!--components/chapter-tree/chapter-tree.wxml-->
+<view class="chapter-tree">
+  <block wx:for="{{tree}}" wx:key="_id">
+    <!-- 一级：章 -->
+    <view class="chapter-node level-1">
+      <view class="chapter-header" bindtap="toggleExpand" data-id="{{item._id}}">
+        <text class="expand-icon">{{item._expanded ? '▼' : '▶'}}</text>
+        <text class="chapter-name">{{item.name}}</text>
+        <view class="chapter-actions" wx:if="{{editable}}" catchtap="">
+          <text class="action-btn" catchtap="onEdit" data-item="{{item}}">编辑</text>
+          <text class="action-btn delete" catchtap="onDelete" data-id="{{item._id}}">删除</text>
+        </view>
+      </view>
+      <!-- 二级：节 -->
+      <view class="chapter-children" wx:if="{{item._expanded && item.children.length > 0}}">
+        <view class="chapter-node level-2" wx:for="{{item.children}}" wx:for-item="child" wx:key="_id">
+          <view class="chapter-header">
+            <text class="chapter-dot">•</text>
+            <text class="chapter-name">{{child.name}}</text>
+            <view class="chapter-actions" wx:if="{{editable}}" catchtap="">
+              <text class="action-btn" catchtap="onEdit" data-item="{{child}}">编辑</text>
+              <text class="action-btn delete" catchtap="onDelete" data-id="{{child._id}}">删除</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <!-- 无子节点 -->
+      <view class="chapter-children" wx:if="{{item._expanded && item.children.length === 0}}">
+        <text class="empty-hint">暂无节，点击添加</text>
+      </view>
+    </view>
+  </block>
+  <view wx:if="{{tree.length === 0}}" class="empty-tree">
+    <text>暂无章节，请添加</text>
+  </view>
+</view>

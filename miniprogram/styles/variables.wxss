@@ -1,0 +1,44 @@
+/* 样式变量 */
+page {
+  --color-primary: #1890ff;
+  --color-primary-light: #40a9ff;
+  --color-primary-dark: #096dd9;
+  --color-primary-bg: #e6f7ff;
+
+  --color-success: #52c41a;
+  --color-success-light: #73d13d;
+  --color-success-bg: #f6ffed;
+
+  --color-warning: #faad14;
+  --color-warning-light: #ffc53d;
+  --color-warning-bg: #fffbe6;
+
+  --color-danger: #ff4d4f;
+  --color-danger-light: #ff7875;
+  --color-danger-bg: #fff2f0;
+
+  --color-text-primary: #333333;
+  --color-text-secondary: #666666;
+  --color-text-hint: #999999;
+  --color-text-disabled: #cccccc;
+
+  --color-bg: #f5f5f5;
+  --color-bg-white: #ffffff;
+  --color-border: #eeeeee;
+
+  --radius-sm: 8rpx;
+  --radius-md: 12rpx;
+  --radius-lg: 16rpx;
+  --radius-round: 999rpx;
+
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8rpx 24rpx rgba(0, 0, 0, 0.12);
+
+  --font-size-xs: 22rpx;
+  --font-size-sm: 26rpx;
+  --font-size-md: 30rpx;
+  --font-size-lg: 34rpx;
+  --font-size-xl: 40rpx;
+  --font-size-xxl: 48rpx;
+}

@@ -1,0 +1,157 @@
+/* pages/admin/user-manage/index.wxss */
+
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.search-input {
+  flex: 1;
+  height: 72rpx;
+  background: #ffffff;
+  border-radius: 36rpx;
+  padding: 0 32rpx;
+  font-size: 28rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.search-btn {
+  width: 100rpx;
+  height: 72rpx;
+  background: var(--color-primary);
+  border-radius: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 26rpx;
+}
+
+/* 标签栏 */
+.tabs {
+  display: flex;
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+  gap: 4rpx;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  padding: 16rpx 0;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  transition: all 0.2s;
+}
+
+.tab-active {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.tab-count {
+  background: rgba(255, 255, 255, 0.3);
+  padding: 2rpx 10rpx;
+  border-radius: 10rpx;
+  font-size: 20rpx;
+}
+
+.tab-active .tab-count {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 用户卡片 */
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  cursor: pointer;
+}
+
+.user-card-left {
+  flex-shrink: 0;
+}
+
+.user-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+}
+
+.user-avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.user-card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  overflow: hidden;
+}
+
+.user-card-name {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.user-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.user-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.user-student-id,
+.user-class-id {
+  font-size: 24rpx;
+  color: var(--color-text-hint);
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: var(--color-text-hint);
+  flex-shrink: 0;
+}
+
+/* 加载更多 */
+.load-more {
+  text-align: center;
+  padding: 32rpx;
+  color: var(--color-primary);
+  font-size: 26rpx;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 80rpx;
+  color: var(--color-text-hint);
+  font-size: 26rpx;
+}
+
+/* action sheet 取消按钮 */
+.action-sheet-cancel {
+  color: var(--color-text-hint);
+}

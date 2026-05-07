@@ -1,0 +1,19 @@
+<!--components/product-card/product-card.wxml-->
+<view class="product-card" bindtap="onTap">
+  <image class="product-icon" src="{{icon}}" mode="aspectFit" wx:if="{{icon}}"/>
+  <view class="product-placeholder" wx:else>
+    <text>{{categoryEmoji}}</text>
+  </view>
+  <view class="product-info">
+    <text class="product-name text-ellipsis">{{name}}</text>
+    <text class="product-desc text-ellipsis" wx:if="{{description}}">{{description}}</text>
+    <view class="product-footer">
+      <view class="product-price">
+        <text class="price-num">{{price}}</text>
+        <text class="price-unit">积分</text>
+      </view>
+      <text class="stock-text" wx:if="{{stockText}}">{{stockText}}</text>
+      <text class="sold-count" wx:if="{{soldCount > 0}}">已兑{{soldCount}}</text>
+    </view>
+  </view>
+</view>

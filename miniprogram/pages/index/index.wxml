@@ -1,0 +1,196 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 未登录状态 -->
+  <view wx:if="{{!isLoggedIn}}" class="login-prompt">
+    <image src="/assets/icons/logo.png" mode="aspectFit" class="logo" />
+    <text class="title">积分管理系统</text>
+    <text class="subtitle">完成任务 · 赚取积分 · 兑换好礼</text>
+    <button class="btn-primary login-btn" bindtap="handleLogin">
+      微信一键登录
+    </button>
+  </view>
+
+  <!-- 已登录 - 根据身份展示不同内容 -->
+  <block wx:if="{{isLoggedIn}}">
+    <!-- 顶部用户信息栏 -->
+    <view class="user-header">
+      <view class="user-info-row">
+        <image
+          wx:if="{{userInfo.avatarUrl}}"
+          src="{{userInfo.avatarUrl}}"
+          class="avatar-lg"
+          mode="aspectFill"
+        />
+        <view wx:else class="avatar-lg avatar-placeholder">{{userInfo.realName[0] || '?'}}</view>
+        <view class="user-text">
+          <text class="user-name">{{userInfo.realName || '未设置姓名'}}</text>
+          <view class="tag-row">
+            <text tag class="tag-{{currentRoleClass}}">{{roleName}}</text>
+            <text wx:if="{{userInfo.studentId}}" class="student-id">{{userInfo.studentId}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 管理员：显示切换身份按钮 -->
+      <view wx:if="{{isAdmin}}" class="role-switch-btn" bindtap="goRoleSwitch">
+        <text>🔄 切换身份测试</text>
+      </view>
+    </view>
+
+    <!-- 积分卡片 -->
+    <view class="card points-card">
+      <view class="points-label">我的积分</view>
+      <view class="points-value">{{userInfo.points || 0}}</view>
+      <view class="points-actions" bindtap="goPointsDetail">
+        <text>查看详情 →</text>
+      </view>
+    </view>
+
+    <!-- ====== 管理员视图 ====== -->
+    <block wx:if="{{isAdmin}}">
+      <view class="section-title">管理面板</view>
+      <view class="card admin-grid">
+        <view class="grid-item" bindtap="goUserManage">
+          <text class="grid-icon">👥</text>
+          <text class="grid-text">用户管理</text>
+        </view>
+        <view class="grid-item" bindtap="goUserImport">
+          <text class="grid-icon">📥</text>
+          <text class="grid-text">批量导入</text>
+        </view>
+        <view class="grid-item" bindtap="goShopManage">
+          <text class="grid-icon">🏪</text>
+          <text class="grid-text">商城管理</text>
+        </view>
+        <view class="grid-item" bindtap="goLeaderboard">
+          <text class="grid-icon">🏆</text>
+          <text class="grid-text">排行榜</text>
+        </view>
+      </view>
+
+      <!-- 统计概览 -->
+      <view class="section-title mt-md">数据概览</view>
+      <view class="card stats-grid">
+        <view class="stat-item">
+          <text class="stat-num">{{stats.totalUsers || 0}}</text>
+          <text class="stat-label">总用户数</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num">{{stats.totalTasks || 0}}</text>
+          <text class="stat-label">总任务数</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num">{{stats.totalCourses || 0}}</text>
+          <text class="stat-label">总课程数</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num">{{stats.totalOrders || 0}}</text>
+          <text class="stat-label">兑换次数</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- ====== 教师视图 ====== -->
+    <block wx:if="{{isTeacher}}">
+      <view class="section-title">快捷操作</view>
+      <view class="card action-list">
+        <view class="action-item flex-between" bindtap="goTaskCreate">
+          <view class="flex-row">
+            <text class="action-icon text-primary">📝</text>
+            <text>发布积分任务</text>
+          </view>
+          <text class="arrow">›</text>
+        </view>
+        <view class="action-item flex-between" bindtap="goCourseEdit">
+          <view class="flex-row">
+            <text class="action-icon text-success">📚</text>
+            <text>管理课程章节</text>
+          </view>
+          <text class="arrow">›</text>
+        </view>
+        <view class="action-item flex-between" bindtap="goReviewList">
+          <view class="flex-row">
+            <text class="action-icon text-warning">✅</text>
+            <text>评审任务提交</text>
+          </view>
+          <text class="arrow" wx:if="{{pendingReviewCount > 0}}">
+            {{pendingReviewCount}}项待评
+          </text>
+          <text class="arrow" wx:else>›</text>
+        </view>
+        <view class="action-item flex-between" bindtap="goShopManage">
+          <view class="flex-row">
+            <text class="action-icon text-danger">🛍️</text>
+            <text>管理商城商品</text>
+          </view>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+
+      <!-- 最近发布的任务 -->
+      <view class="section-title mt-md">最近发布</view>
+      <view class="card" wx:if="{{recentTasks.length === 0}}">
+        <view class="empty-state">
+          <text class="empty-state-text">暂无已发布的任务</text>
+        </view>
+      </view>
+      <view wx:for="{{recentTasks}}" wx:key="_id" class="task-summary" bindtap="goTaskDetail" data-id="{{item._id}}">
+        <view class="task-summary-info">
+          <text class="task-summary-title">{{item.title}}</text>
+          <view class="tag-row mt-sm">
+            <text tag class="tag-{{item.type === 'normal' ? 'normal' : (item.type === 'timed' ? 'timed' : 'challenge')}}">
+              {{item.typeName}}
+            </text>
+            <text class="text-gray text-xs">{{item.claimCount}}/{{item.maxClaimants || '∞'}}人领取</text>
+          </view>
+        </view>
+        <text class="task-points">+{{item.points}}分</text>
+      </view>
+    </block>
+
+    <!-- ====== 学生视图 ====== -->
+    <block wx:if="{{isStudent}}">
+      <view class="section-title">可领取的任务</view>
+      <view class="card" wx:if="{{availableTasks.length === 0}}">
+        <view class="empty-state">
+          <text class="empty-state-text">暂无可领取的任务</text>
+        </view>
+      </view>
+      <view wx:for="{{availableTasks}}" wx:key="_id" class="task-card-mini" bindtap="goTaskDetail" data-id="{{item._id}}">
+        <view class="task-card-header">
+          <text class="task-card-title text-ellipsis">{{item.title}}</text>
+          <text tag class="tag-{{item.type === 'normal' ? 'normal' : (item.type === 'timed' ? 'timed' : 'challenge')}}">
+            {{item.typeName}}
+          </text>
+        </view>
+        <view class="task-card-body">
+          <text class="task-card-desc text-ellipsis">{{item.description || '暂无描述'}}</text>
+        </view>
+        <view class="task-card-footer flex-between">
+          <view class="flex-row">
+            <text class="text-gray text-xs">积分：</text>
+            <text class="text-danger text-bold">+{{item.points}}</text>
+          </view>
+          <button size="mini" class="btn-primary" catchtap="claimTaskHandler" data-id="{{item._id}}" disabled="{{item._claimed}}">
+            {{item._claimed ? '已领取' : '立即领取'}}
+          </button>
+        </view>
+      </view>
+
+      <!-- 我的进行中任务 -->
+      <view class="section-title mt-md">我的任务</view>
+      <view class="card" wx:if="{{myTasks.length === 0}}">
+        <view class="empty-state">
+          <text class="empty-state-text">还没有领取过任务哦~</text>
+        </view>
+      </view>
+      <view wx:for="{{myTasks}}" wx:key="_id" class="task-status-item" bindtap="goTaskSubmit" data-submission="{{item}}">
+        <view class="flex-between">
+          <text class="text-bold text-ellipsis flex-1">{{item.taskTitle || '未知任务'}}</text>
+          <text class="status-tag status-{{item.status}}">{{item.statusName}}</text>
+        </view>
+        <text class="text-gray text-xs mt-sm">{{item.statusText}}</text>
+      </view>
+    </block>
+  </block>
+</view>

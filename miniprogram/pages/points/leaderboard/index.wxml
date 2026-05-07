@@ -1,0 +1,67 @@
+<view class="container">
+  <!-- Top 3 排名 -->
+  <view class="top3-wrap" wx:if="{{list.length >= 3}}">
+    <!-- 第二名 -->
+    <view class="top3-item second">
+      <image class="avatar" src="{{list[1].avatar || '/assets/icons/avatar-default.png'}}" mode="aspectFill"></image>
+      <view class="crown">🥈</view>
+      <text class="rank-num">2</text>
+      <text class="nickname">{{list[1].nickname}}</text>
+      <text class="points">{{list[1].points}}</text>
+    </view>
+
+    <!-- 第一名 -->
+    <view class="top3-item first">
+      <image class="avatar" src="{{list[0].avatar || '/assets/icons/avatar-default.png'}}" mode="aspectFill"></image>
+      <view class="crown">👑</view>
+      <text class="rank-num">1</text>
+      <text class="nickname">{{list[0].nickname}}</text>
+      <text class="points">{{list[0].points}}</text>
+    </view>
+
+    <!-- 第三名 -->
+    <view class="top3-item third">
+      <image class="avatar" src="{{list[2].avatar || '/assets/icons/avatar-default.png'}}" mode="aspectFill"></image>
+      <view class="crown">🥉</view>
+      <text class="rank-num">3</text>
+      <text class="nickname">{{list[2].nickname}}</text>
+      <text class="points">{{list[2].points}}</text>
+    </view>
+  </view>
+
+  <!-- 排行榜列表 -->
+  <view class="list-wrap">
+    <view class="list-title">全部排行</view>
+
+    <view class="list-empty" wx:if="{{loading === false && list.length === 0}}">
+      <image class="empty-icon" src="/assets/icons/empty.png" mode="aspectFit"></image>
+      <text class="empty-text">暂无排行数据</text>
+    </view>
+
+    <view class="list">
+      <view
+        wx:for="{{list}}"
+        wx:key="_id"
+        class="list-item card {{item.isCurrentUser ? 'current' : ''}}"
+        wx:if="{{index >= 3}}"
+      >
+        <view class="item-rank">
+          <text class="rank-num">{{index + 1}}</text>
+        </view>
+        <image class="item-avatar" src="{{item.avatar || '/assets/icons/avatar-default.png'}}" mode="aspectFill"></image>
+        <view class="item-info">
+          <text class="item-name">{{item.nickname}}</text>
+          <text class="item-id" wx:if="{{item.isCurrentUser}}">我</text>
+        </view>
+        <view class="item-points">
+          <text class="points-num">{{item.points}}</text>
+          <text class="points-label">积分</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,108 @@
+.container {
+  padding: 24rpx;
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+/* 模板列表 */
+.template-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.template-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.template-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.template-desc {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.template-meta {
+  display: flex;
+  align-items: center;
+}
+
+.usage-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.empty-text {
+  text-align: center;
+  padding: 40rpx;
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 分隔线 */
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 40rpx 0;
+  color: #999;
+  font-size: 26rpx;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1rpx;
+  background: #e0e0e0;
+}
+
+.divider text {
+  margin: 0 20rpx;
+}
+
+/* JSON 输入 */
+.json-section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.json-input {
+  width: 100%;
+  min-height: 240rpx;
+  padding: 20rpx;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  background: #fafafa;
+  box-sizing: border-box;
+  margin-bottom: 20rpx;
+}
+
+.submit-btn {
+  background: #1890ff;
+  color: #fff;
+  text-align: center;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  box-shadow: 0 4rpx 16rpx rgba(24, 144, 255, 0.3);
+}

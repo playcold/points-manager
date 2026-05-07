@@ -1,0 +1,103 @@
+<view class="container">
+  <!-- 顶部操作栏 -->
+  <view class="header">
+    <button class="add-btn" bindtap="showAddModal">
+      <text>+ 添加商品</text>
+    </button>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="list-wrap">
+    <view class="list-empty" wx:if="{{loading === false && list.length === 0}}">
+      <image class="empty-icon" src="/assets/icons/empty.png" mode="aspectFit"></image>
+      <text class="empty-text">暂无商品</text>
+    </view>
+
+    <view class="list">
+      <view wx:for="{{list}}" wx:key="_id" class="list-item card">
+        <view class="item-left">
+          <image class="item-icon" src="{{item.icon || '/assets/icons/product-default.png'}}" mode="aspectFill"></image>
+        </view>
+        <view class="item-center">
+          <view class="item-name">{{item.name}}</view>
+          <view class="item-meta">
+            <text class="item-category">{{item.categoryText}}</text>
+            <text class="item-price">⚡{{item.price}}</text>
+          </view>
+          <view class="item-stock">库存：{{item.stock}}</view>
+        </view>
+        <view class="item-right">
+          <view class="item-status {{item.status === 'on' ? 'on' : 'off'}}">
+            {{item.status === 'on' ? '上架' : '下架'}}
+          </view>
+          <view class="item-actions">
+            <text class="action-btn edit" bindtap="onEdit" data-item="{{item}}">编辑</text>
+            <text class="action-btn delete" bindtap="onDelete" data-id="{{item._id}}">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 添加/编辑商品弹窗 -->
+  <view class="modal-mask {{showModal ? 'show' : ''}}" bindtap="closeModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">{{isEdit ? '编辑商品' : '添加商品'}}</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-group">
+          <text class="form-label">商品名称</text>
+          <input class="form-input" placeholder="请输入商品名称" value="{{form.name}}" bindinput="onFormInput" data-field="name" />
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">商品分类</text>
+          <picker mode="selector" range="{{categoryOptions}}" range-key="name" value="{{categoryIndex}}" bindchange="onCategoryChange">
+            <view class="form-picker">
+              {{categoryOptions[categoryIndex].name || '请选择分类'}}
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">价格（积分）</text>
+          <input class="form-input" type="number" placeholder="请输入积分价格" value="{{form.price}}" bindinput="onFormInput" data-field="price" />
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">库存</text>
+          <input class="form-input" type="number" placeholder="请输入库存数量" value="{{form.stock}}" bindinput="onFormInput" data-field="stock" />
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">描述</text>
+          <textarea class="form-textarea" placeholder="请输入商品描述" value="{{form.description}}" bindinput="onFormInput" data-field="description" auto-height />
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">效果配置</text>
+          <textarea class="form-textarea" placeholder="请输入效果说明" value="{{form.effect}}" bindinput="onFormInput" data-field="effect" auto-height />
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">状态</text>
+          <view class="form-switch">
+            <text class="switch-label">下架</text>
+            <switch checked="{{form.status === 'on'}}" bindchange="onStatusChange" color="#1890ff" />
+            <text class="switch-label">上架</text>
+          </view>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel" bindtap="closeModal">取消</button>
+        <button class="modal-btn confirm" bindtap="onSave">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

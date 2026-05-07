@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 筛选 Tabs -->
+  <view class="tabs-wrap">
+    <view class="tabs">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="key"
+        class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+        bindtap="onTabChange"
+        data-key="{{item.key}}"
+      >
+        {{item.name}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 列表 -->
+  <view class="list-wrap">
+    <view class="list-empty" wx:if="{{loading === false && list.length === 0}}">
+      <image class="empty-icon" src="/assets/icons/empty.png" mode="aspectFit"></image>
+      <text class="empty-text">暂无待评审内容</text>
+    </view>
+
+    <view class="list">
+      <view
+        wx:for="{{list}}"
+        wx:key="_id"
+        class="list-item card"
+        bindtap="goDetail"
+        data-id="{{item._id}}"
+      >
+        <view class="item-header">
+          <text class="item-title">{{item.taskTitle}}</text>
+          <view class="item-status status-{{item.status}}">{{item.statusText}}</view>
+        </view>
+        <view class="item-body">
+          <text class="item-submitter">{{item.submitter}}</text>
+          <text class="item-time">{{item.submitTime}}</text>
+        </view>
+        <view class="item-arrow">
+          <text class="iconfont icon-arrow-right"></text>
+        </view>
+      </view>
+    </view>
+
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:if="{{!loading && hasMore === false && list.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+</view>

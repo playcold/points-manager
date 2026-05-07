@@ -1,0 +1,71 @@
+<view class="container">
+  <!-- 任务信息 -->
+  <view class="info-card">
+    <view class="info-header">
+      <text class="task-title">{{task.title}}</text>
+      <text class="status-tag status-{{task.status}}">{{task.statusText}}</text>
+    </view>
+    <view class="info-tags">
+      <text class="type-tag type-{{task.type}}">{{task.typeText}}</text>
+      <text class="points">{{task.points || 0}} 积分</text>
+      <text class="review-mode">{{task.reviewModeText}}</text>
+    </view>
+    <view class="info-row" wx:if="{{task.deadline}}">
+      <text class="info-label">截止时间</text>
+      <text class="info-value">{{task.deadlineText}}</text>
+    </view>
+    <view class="info-row" wx:if="{{task.courseName}}">
+      <text class="info-label">所属课程</text>
+      <text class="info-value">{{task.courseName}}</text>
+    </view>
+    <view class="info-row" wx:if="{{task.chapterName}}">
+      <text class="info-label">所属章节</text>
+      <text class="info-value">{{task.chapterName}}</text>
+    </view>
+  </view>
+
+  <!-- 任务描述 -->
+  <view class="desc-card">
+    <text class="desc-title">任务描述</text>
+    <text class="desc-content">{{task.description || '暂无描述'}}</text>
+  </view>
+
+  <!-- 教师视图：学生提交列表 -->
+  <view class="submission-section" wx:if="{{isTeacher && submissions.length > 0}}">
+    <text class="section-title">提交列表（{{submissions.length}}人）</text>
+    <view class="submission-item" wx:for="{{submissions}}" wx:key="_id">
+      <view class="submission-header">
+        <text class="student-name">{{item.studentName || '未知'}}</text>
+        <text class="submission-status status-{{item.status}}">{{item.statusText}}</text>
+      </view>
+      <text class="submission-time">{{item.claimTimeText}}</text>
+    </view>
+  </view>
+
+  <!-- 学生视图操作 -->
+  <view class="action-section" wx:if="{{!isTeacher}}">
+    <!-- 未领取 -->
+    <view class="action-btn primary" wx:if="{{submissionStatus === 'none'}}" bindtap="claimTask">
+      <text>领取任务</text>
+    </view>
+    <!-- 已领取 -->
+    <view class="action-btn primary" wx:if="{{submissionStatus === 'claimed'}}" bindtap="goSubmit">
+      <text>提交材料</text>
+    </view>
+    <!-- 已提交 -->
+    <view class="submitted-info" wx:if="{{submissionStatus === 'submitted' || submissionStatus === 'reviewing'}}">
+      <text class="submitted-text">已提交，等待评审</text>
+    </view>
+    <!-- 已通过 -->
+    <view class="submitted-info passed" wx:if="{{submissionStatus === 'passed'}}">
+      <text class="submitted-text">已通过，获得 {{task.points || 0}} 积分</text>
+    </view>
+    <!-- 已驳回 -->
+    <view class="submitted-info rejected" wx:if="{{submissionStatus === 'rejected'}}">
+      <text class="submitted-text">已驳回，可重新提交</text>
+      <view class="action-btn primary" style="margin-top: 20rpx;" bindtap="goSubmit">
+        <text>重新提交</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,59 @@
+<!-- pages/admin/role-switch/index.wxml -->
+<view class="container">
+  <!-- 说明区 -->
+  <view class="card import-tip">
+    <text class="tip-title">💡 身份切换说明</text>
+    <text class="tip-desc">管理员可临时切换身份，体验不同角色的功能界面。切换后不影响真实权限，仅用于测试预览。</text>
+  </view>
+
+  <!-- 当前身份 -->
+  <view class="section-title">当前身份</view>
+  <view class="card current-role-card">
+    <text class="current-role-icon">{{currentRoleIcon}}</text>
+    <view class="current-role-info">
+      <text class="current-role-name">{{currentRoleName}}</text>
+      <text class="current-role-desc">{{currentRoleDesc}}</text>
+    </view>
+    <view class="current-role-badge">
+      <text>当前</text>
+    </view>
+  </view>
+
+  <!-- 身份选择卡片 -->
+  <view class="section-title">切换至</view>
+  <view class="role-cards">
+    <view
+      wx:for="{{roleCards}}"
+      wx:key="value"
+      class="role-card {{item.value === currentRole ? 'role-card-active' : ''}}"
+      bindtap="onRoleCardTap"
+      data-role="{{item.value}}"
+    >
+      <text class="role-card-icon">{{item.icon}}</text>
+      <text class="role-card-name">{{item.name}}</text>
+      <text class="role-card-desc">{{item.desc}}</text>
+      <view wx:if="{{item.value === currentRole}}" class="role-card-active-tag">
+        <text>当前</text>
+      </view>
+      <view wx:else class="role-card-select-btn">
+        <text>切换</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 切换确认弹窗 -->
+<modal
+  hidden="{{modalHidden}}"
+  title="确认切换身份"
+  confirm-text="确认切换"
+  cancel-text="取消"
+  bindconfirm="onModalConfirm"
+  bindcancel="onModalCancel"
+>
+  <view class="modal-content">
+    <text>确定要切换为</text>
+    <text class="text-primary text-bold">{{targetRoleName}}</text>
+    <text>吗？</text>
+  </view>
+</modal>

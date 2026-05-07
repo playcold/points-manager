@@ -1,0 +1,102 @@
+<view class="container">
+  <!-- 提交内容展示区 -->
+  <view class="section card">
+    <view class="section-title">提交内容</view>
+    <view class="content-info">
+      <view class="info-row">
+        <text class="label">任务名称</text>
+        <text class="value">{{detail.taskTitle}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">提交者</text>
+        <text class="value">{{detail.isAnonymous ? '匿名' : detail.submitterName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">提交时间</text>
+        <text class="value">{{detail.submitTime}}</text>
+      </view>
+    </view>
+
+    <!-- 文字内容 -->
+    <view class="content-text" wx:if="{{detail.content}}">
+      <text>{{detail.content}}</text>
+    </view>
+
+    <!-- 附件预览 -->
+    <view class="attachments" wx:if="{{detail.attachments && detail.attachments.length > 0}}">
+      <view class="attach-title">附件</view>
+      <view wx:for="{{detail.attachments}}" wx:key="index" class="attach-item" bindtap="previewFile" data-url="{{item.url}}" data-type="{{item.type}}">
+        <image wx:if="{{item.type === 'image'}}" class="attach-image" src="{{item.url}}" mode="aspectFill"></image>
+        <view wx:else class="attach-file">
+          <text class="file-icon">📄</text>
+          <text class="file-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评审状态 -->
+  <view class="section card" wx:if="{{detail.status === 'passed' || detail.status === 'rejected'}}">
+    <view class="section-title">评审结果</view>
+    <view class="review-result">
+      <view class="result-status {{detail.status}}">
+        {{detail.status === 'passed' ? '已通过' : '已驳回'}}
+      </view>
+      <view wx:if="{{detail.score !== undefined}}" class="result-score">
+        评分：<text class="score-num">{{detail.score}}</text> 分
+      </view>
+      <view wx:if="{{detail.reviewComment}}" class="result-comment">
+        <text class="comment-label">评语：</text>
+        <text>{{detail.reviewComment}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评审操作区 -->
+  <view class="section card" wx:if="{{detail.status === 'submitted' || detail.status === 'reviewing'}}">
+    <view class="section-title">
+      {{isTeacher ? '教师评审' : '盲评评审'}}
+    </view>
+
+    <!-- 教师：评分滑块 -->
+    <view class="score-section" wx:if="{{isTeacher}}">
+      <view class="score-header">
+        <text class="score-label">评分</text>
+        <text class="score-value">{{score}} 分</text>
+      </view>
+      <slider
+        min="0"
+        max="100"
+        value="{{score}}"
+        bindchange="onScoreChange"
+        activeColor="#1890ff"
+        block-size="24"
+        step="1"
+      />
+    </view>
+
+    <!-- 评语输入 -->
+    <view class="comment-section">
+      <text class="comment-label">评语</text>
+      <textarea
+        class="comment-input"
+        placeholder="请输入评语（选填）"
+        value="{{comment}}"
+        bindinput="onCommentInput"
+        maxlength="500"
+        auto-height
+      />
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="btn-group">
+      <button class="btn btn-reject" bindtap="onReject">驳回</button>
+      <button class="btn btn-pass" bindtap="onPass">通过</button>
+    </view>
+  </view>
+
+  <!-- 已评审提示 -->
+  <view class="section card reviewed-tip" wx:if="{{detail.status === 'passed' || detail.status === 'rejected'}}">
+    <text>该提交已完成评审</text>
+  </view>
+</view>

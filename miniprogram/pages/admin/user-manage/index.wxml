@@ -1,0 +1,89 @@
+<!-- pages/admin/user-manage/index.wxml -->
+<view class="container">
+  <!-- 顶部搜索框 -->
+  <view class="search-bar">
+    <input
+      class="search-input"
+      placeholder="搜索姓名/学号"
+      value="{{keyword}}"
+      bindinput="onSearchInput"
+      bindconfirm="onSearchConfirm"
+    />
+    <view class="search-btn" bindtap="onSearchConfirm">
+      <text>搜索</text>
+    </view>
+  </view>
+
+  <!-- 角色筛选 tabs -->
+  <view class="tabs">
+    <view
+      wx:for="{{roleTabs}}"
+      wx:key="value"
+      class="tab-item {{activeRole === item.value ? 'tab-active' : ''}}"
+      bindtap="onTabChange"
+      data-role="{{item.value}}"
+    >
+      <text>{{item.label}}</text>
+      <text wx:if="{{item.count !== undefined}}" class="tab-count">{{item.count}}</text>
+    </view>
+  </view>
+
+  <!-- 用户列表 -->
+  <view class="user-list">
+    <view wx:if="{{!loading && userList.length === 0}}" class="card empty-state">
+      <view class="empty-state">
+        <text class="empty-state-text">暂无用户</text>
+      </view>
+    </view>
+
+    <view
+      wx:for="{{userList}}"
+      wx:key="_id"
+      class="user-card card"
+      bindtap="onUserTap"
+      data-user="{{item}}"
+    >
+      <view class="user-card-left">
+        <image
+          wx:if="{{item.avatarUrl}}"
+          src="{{item.avatarUrl}}"
+          class="user-avatar"
+          mode="aspectFill"
+        />
+        <view wx:else class="user-avatar user-avatar-placeholder">
+          {{item.realName ? item.realName[0] : '?'}}
+        </view>
+      </view>
+      <view class="user-card-info">
+        <view class="user-card-name">
+          <text class="user-name">{{item.realName || '未设置姓名'}}</text>
+          <text class="tag tag-{{item.role}}">{{item.roleName || item.role}}</text>
+        </view>
+        <view class="user-card-meta">
+          <text wx:if="{{item.studentId}}" class="user-student-id">学号：{{item.studentId}}</text>
+          <text wx:if="{{item.classId}}" class="user-class-id">班级：{{item.classId}}</text>
+        </view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{hasMore && userList.length > 0}}" class="load-more" bindtap="loadMore">
+      <text wx:if="{{loadingMore}}">加载中...</text>
+      <text wx:else>加载更多</text>
+    </view>
+
+    <!-- 加载动画 -->
+    <view wx:if="{{loading && userList.length === 0}}" class="loading-state">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>
+
+<!-- 角色修改 action sheet -->
+<action-sheet hidden="{{actionSheetHidden}}" bindchange="onActionSheetChange">
+  <action-sheet-item wx:for="{{roleOptions}}" wx:key="value" bindtap="onRoleSelect" data-role="{{item.value}}">
+    {{item.label}}
+  </action-sheet-item>
+  <action-sheet-item class="action-sheet-cancel" bindtap="onActionSheetCancel">取消</action-sheet-item>
+</action-sheet>

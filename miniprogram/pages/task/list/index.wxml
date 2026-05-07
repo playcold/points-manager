@@ -1,0 +1,52 @@
+<view class="container">
+  <!-- 顶部 Tabs -->
+  <view class="tabs">
+    <view class="tab-item {{activeTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">
+      <text>全部</text>
+    </view>
+    <view class="tab-item {{activeTab === 'normal' ? 'active' : ''}}" bindtap="switchTab" data-tab="normal">
+      <text>常规</text>
+    </view>
+    <view class="tab-item {{activeTab === 'timed' ? 'active' : ''}}" bindtap="switchTab" data-tab="timed">
+      <text>限时</text>
+    </view>
+    <view class="tab-item {{activeTab === 'challenge' ? 'active' : ''}}" bindtap="switchTab" data-tab="challenge">
+      <text>挑战</text>
+    </view>
+  </view>
+
+  <!-- 任务列表 -->
+  <view class="task-list" wx:if="{{list.length > 0}}">
+    <view class="task-card" wx:for="{{list}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+      <view class="card-header">
+        <text class="task-title">{{item.title}}</text>
+        <text class="status-tag status-{{item.status}}">{{item.statusText}}</text>
+      </view>
+      <view class="card-tags">
+        <text class="type-tag type-{{item.type}}">{{item.typeText}}</text>
+        <text class="points-tag">{{item.points || 0}} 积分</text>
+      </view>
+      <view class="card-footer">
+        <text class="deadline" wx:if="{{item.deadline}}">截止：{{item.deadlineText}}</text>
+        <text class="claimer" wx:if="{{item.claimCount !== undefined}}">{{item.claimCount}}/{{item.maxClaim || '不限'}} 已领取</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && list.length === 0}}">
+    <text class="empty-text">暂无任务</text>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{list.length > 0}}">
+    <text wx:if="{{loadingMore}}">加载中...</text>
+    <text wx:if="{{!hasMore && !loadingMore}}">没有更多了</text>
+  </view>
+
+  <!-- 发布任务浮动按钮 -->
+  <view class="fab-btn" wx:if="{{isTeacher}}" bindtap="goCreate">
+    <text class="fab-icon">+</text>
+    <text class="fab-text">发布任务</text>
+  </view>
+</view>

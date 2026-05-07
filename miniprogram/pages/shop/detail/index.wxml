@@ -1,0 +1,55 @@
+<view class="container">
+  <!-- 商品图片 -->
+  <view class="product-image">
+    <image src="{{product.icon || '/assets/icons/product-default.png'}}" mode="aspectFill"></image>
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="product-info card">
+    <view class="info-header">
+      <text class="product-name">{{product.name}}</text>
+      <text class="product-category">{{product.categoryText}}</text>
+    </view>
+    <view class="info-price">
+      <text class="price-icon">⚡</text>
+      <text class="price-num">{{product.price}}</text>
+      <text class="price-label">积分</text>
+    </view>
+    <view class="info-stock">
+      <text class="stock-label">库存：</text>
+      <text class="stock-num {{product.stock === 0 ? 'out' : ''}}">
+        {{product.stock === 0 ? '已售罄' : product.stock + '件'}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 商品描述 -->
+  <view class="product-desc card" wx:if="{{product.description}}">
+    <view class="section-title">商品介绍</view>
+    <view class="desc-content">
+      <text>{{product.description}}</text>
+    </view>
+  </view>
+
+  <!-- 效果说明 -->
+  <view class="product-effect card" wx:if="{{product.effect}}">
+    <view class="section-title">效果说明</view>
+    <view class="effect-content">
+      <text>{{product.effect}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="bar-tip" wx:if="{{product.stock > 0 && product.stock <= 5}}">
+      仅剩 {{product.stock}} 件，抓紧兑换！
+    </view>
+    <button
+      class="exchange-btn"
+      disabled="{{product.stock === 0}}"
+      bindtap="onExchange"
+    >
+      {{product.stock === 0 ? '已售罄' : '立即兑换'}}
+    </button>
+  </view>
+</view>

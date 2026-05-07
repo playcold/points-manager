@@ -1,0 +1,92 @@
+<view class="container">
+  <!-- 分类 Tabs -->
+  <view class="tabs-wrap">
+    <scroll-view scroll-x class="tabs-scroll">
+      <view class="tabs">
+        <view
+          wx:for="{{tabs}}"
+          wx:key="key"
+          class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+          bindtap="onTabChange"
+          data-key="{{item.key}}"
+        >
+          {{item.name}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="list-wrap">
+    <view class="list-empty" wx:if="{{loading === false && list.length === 0}}">
+      <image class="empty-icon" src="/assets/icons/empty.png" mode="aspectFit"></image>
+      <text class="empty-text">暂无商品</text>
+    </view>
+
+    <view class="grid">
+      <view
+        wx:for="{{list}}"
+        wx:key="_id"
+        class="grid-item card"
+        bindtap="goDetail"
+        data-id="{{item._id}}"
+      >
+        <view class="item-image">
+          <image src="{{item.icon || '/assets/icons/product-default.png'}}" mode="aspectFill"></image>
+          <view class="item-stock" wx:if="{{item.stock <= 5 && item.stock > 0}}">仅剩{{item.stock}}件</view>
+          <view class="item-stock out" wx:if="{{item.stock === 0}}">已售罄</view>
+        </view>
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="item-category">{{item.categoryText}}</text>
+          <view class="item-bottom">
+            <view class="item-price">
+              <text class="price-icon">⚡</text>
+              <text class="price-num">{{item.price}}</text>
+            </view>
+            <button
+              class="exchange-btn"
+              disabled="{{item.stock === 0}}"
+              catchtap="onExchange"
+              data-id="{{item._id}}"
+              data-name="{{item.name}}"
+              data-price="{{item.price}}"
+            >兑换</button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:if="{{!loading && hasMore === false && list.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+</view>
+
+<!-- 兑换确认弹窗 -->
+<view class="modal-mask {{showModal ? 'show' : ''}}" bindtap="closeModal">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">确认兑换</text>
+    </view>
+    <view class="modal-body">
+      <view class="product-info">
+        <image class="product-icon" src="{{selectedProduct.icon || '/assets/icons/product-default.png'}}" mode="aspectFill"></image>
+        <view class="product-detail">
+          <text class="product-name">{{selectedProduct.name}}</text>
+          <view class="product-price">
+            <text class="price-icon">⚡</text>
+            <text class="price-num">{{selectedProduct.price}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="modal-btn cancel" bindtap="closeModal">取消</button>
+      <button class="modal-btn confirm" bindtap="confirmExchange">确认兑换</button>
+    </view>
+  </view>
+</view>
